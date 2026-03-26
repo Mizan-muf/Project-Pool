@@ -1,13 +1,11 @@
 ### Phase 1: Project Foundation & Monorepo Setup
-Status: DONE (completed on March 26, 2026)
 *Before drawing a single graphic, set up the architecture so the client and server can share code.*
 
 *   **Step 1:** Initialize a monorepo. 
 *   **Step 2:** Set up the shared `/common` package. This is where your physics math, interfaces (e.g., `BallState`, `ShotData`), and constants (table dimensions, ball radius) will live.
 *   **Step 3:** Initialize the Node.js/Colyseus server and a basic Vite + PixiJS client. Ensure both can import from the `/common` folder.
 
-### Phase 2: The "Headless" Physics Engine (Pure Math)
-Status: DONE (completed on March 26, 2026)
+### Phase 2: The "Headless" Physics Engine (Pure Math)
 *Do not touch graphics yet. Pool games fail when physics are tied to framerates. Build a pure TypeScript math calculator that outputs data arrays.*
 
 *   **Step 1:** Define the `GameState` (locations of 16 balls).
@@ -16,8 +14,7 @@ Status: DONE (completed on March 26, 2026)
 *   **Step 4:** Build the **Snapshot Generator (Shot Replay Foundation)**. 
     *   *Feature achieved:* Write a function `simulateShot(shotParams)` that runs a `while` loop until all balls stop moving. It should push the state of the table into an array every ~16ms. It returns an array of time-stamped snapshots. 
 
-### Phase 3: The 8-Ball Rules & State Machine
-Status: STARTED (in progress on March 26, 2026)
+### Phase 3: The 8-Ball Rules & State Machine
 *Still in pure TypeScript, write the umpire that enforces the game rules. This sits in your `/common` folder so the server can validate and the client can show UI text.*
 
 *   **Step 1:** **Rack Logic:** Write the function to generate a perfect 8-ball triangle (15 object balls + cue ball) ensuring the 8-ball is in the middle and corners are varied.
@@ -29,7 +26,6 @@ Status: STARTED (in progress on March 26, 2026)
 *   **Step 4:** **Win/Loss Engine:** Handle pocketing the 8-ball early (loss), scratching on the 8-ball (loss), or clearing the table cleanly (win).
 
 ### Phase 4: Frontend Rendering (PixiJS)
-Status: STARTED (in progress on March 26, 2026)
 *Now, bring the math to life. You will "play back" the snapshot data generated in Phase 2.*
 
 *   **Step 1:** Draw the table, cushions, and pockets using PixiJS sprites. Scale everything perfectly to the constants defined in your `/common` folder.
@@ -37,8 +33,7 @@ Status: STARTED (in progress on March 26, 2026)
 *   **Step 3:** **The Animation Loop:** Instead of the client moving balls via physics, write a PixiJS ticker that takes the **Shot Replay Array** (from Phase 2) and simply interpolates the ball sprites between the `X/Y` coordinates of each timestamp. 
     *   *Feature achieved:* Because your renderer just blindly follows timestamps, your **Shot Replay** feature is inherently finished. Playing a live shot and watching a replay use the exact same rendering logic.
 
-### Phase 5: User Interaction & Aim Assist
-Status: STARTED (in progress on March 26, 2026)
+### Phase 5: User Interaction & Aim Assist
 *Allow the player to control the cue and visualize the math.*
 
 *   **Step 1:** **Ball-in-Hand Logic:** Create drag-and-drop mechanics for the cue ball. Use your `/common` logic to validate placement (restrict to the kitchen on breaks, prevent overlapping other balls, block dropping in pockets).
@@ -49,8 +44,7 @@ Status: STARTED (in progress on March 26, 2026)
     *   *Spin-Aware Preview:* Feed the currently selected spin into the prediction math. PixiJS will draw the curved path the cue ball will take *after* impact based on the draw/follow selected.
 
 
-### Phase 5.5: The 3D Top-Down Pivot (Babylon.js Integration)
-*Status: NEXT*
+### Phase 5.5: The 3D Top-Down Pivot (Babylon.js Integration)
 *Since you started Phase 4 and 5 with PixiJS, this phase is dedicated to swapping the 2D renderer for a 3D Orthographic renderer. Because your math lives in `/common`, the brain of your game remains untouched.*
 
 *   **Step 1: Replace the Renderer:** Swap your Vite+PixiJS setup for Vite+Babylon.js.
@@ -62,8 +56,7 @@ Status: STARTED (in progress on March 26, 2026)
 
 ---
 
-### Phase 6: Multiplayer Integration (Colyseus + Node.js)
-*Status: PENDING*
+### Phase 6: Multiplayer Integration (Colyseus + Node.js)
 *Now that the 3D client looks good and runs the math locally, connect it to the authoritative server so players can compete without cheating.*
 
 *   **Step 1: Matchmaking & Room State:** 
@@ -83,8 +76,7 @@ Status: STARTED (in progress on March 26, 2026)
 
 ---
 
-### Phase 7: The Replay System & Cinematic Cameras
-*Status: PENDING*
+### Phase 7: The Replay System & Cinematic Cameras
 *Leverage the fact that you are now using a 3D engine to make replays look incredible.*
 
 *   **Step 1: Match History Compression:** Since a shot is just a JSON array of `X,Z` coordinates and Quaternions, you can compress a full 10-minute game into a tiny JSON file. Save this to your PostgreSQL database (or AWS S3).
@@ -96,8 +88,7 @@ Status: STARTED (in progress on March 26, 2026)
 
 ---
 
-### Phase 8: High-End Polish (Lighting, Audio, & PBR)
-*Status: PENDING*
+### Phase 8: High-End Polish (Lighting, Audio, & PBR)
 *Take the game from "functional prototype" to "commercial product ready to be monetized."*
 
 *   **Step 1: PBR (Physically Based Rendering) Materials:** Ensure your 3D pool balls have a high `metallic` and low `roughness` value. Add an HDRI environment map to Babylon.js so the glossy balls reflect a realistic (but invisible) room around them.
