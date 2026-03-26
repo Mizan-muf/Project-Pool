@@ -1,0 +1,19 @@
+{
+  "name": "@pool/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@colyseus/monitor": "^0.16.5",
+    "@pool/common": "file:../../packages/common",
+    "colyseus": "^0.16.5",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.23"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "pool-8b-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:server": "npm run dev -w @pool/server",
+    "dev:client": "npm run dev -w @pool/client",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build": "npm run build -w @pool/client",
+    "test:collision": "tsx packages/common/scripts/test-collision.ts",
+    "test:rules": "tsx packages/common/scripts/test-rules.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}
