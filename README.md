@@ -1,7 +1,4 @@
 # 8-B Pool Monorepo Starter
-
-This repository is initialized from your process flow with a shared TypeScript core.
-
 ## Structure
 
 - `packages/common`: Shared physics/rules/types/constants
